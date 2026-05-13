@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 81st Monthsary ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #ffdce8, #fff5f8, #ffeef5);
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #5c2a42;
+        position: relative;
+    }
+
+    .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 105, 180, 0.5);
+        font-size: 20px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh) scale(0.5);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) scale(1.2);
+            opacity: 0;
+        }
+    }
+
+    .container {
+        width: 90%;
+        max-width: 700px;
+        background: rgba(255,255,255,0.85);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 40px 30px;
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+        text-align: center;
+        z-index: 2;
+        position: relative;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        color: #d63384;
+        text-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #c2185b;
+    }
+
+    p {
+        line-height: 1.8;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    button {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg, #ff7eb3, #ff4f81);
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(255, 105, 180, 0.25);
+    }
+
+    button:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 12px 25px rgba(255, 105, 180, 0.35);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .memory-box {
+        background: #fff8fb;
+        border: 2px dashed #ff9ac4;
+        padding: 20px;
+        border-radius: 20px;
+        margin-top: 20px;
+    }
+
+    .heart-btn {
+        font-size: 3rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        animation: pulse 1.5s infinite;
+        box-shadow: none;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.15);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .final-love {
+        font-size: 2rem;
+        color: #ff2d75;
+        margin-top: 25px;
+        font-weight: bold;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px #ff8fb8;
+        }
+        to {
+            text-shadow: 0 0 25px #ff2d75, 0 0 40px #ff8fb8;
+        }
+    }
+
+    .music-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 10;
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+
+    @media(max-width: 600px) {
+        h1 {
+            font-size: 1.7rem;
+        }
+
+        .container {
+            padding: 30px 20px;
+        }
+
+        .final-love {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<button class="music-btn" onclick="toggleMusic()">🔊 Music</button>
+
+<audio id="bgMusic" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+    <!-- Stage 1 -->
+    <div id="stage1">
+        <h1>Happy 81st Monthsary, My Love ❤️</h1>
+        <p>
+            A little surprise made with love, just for you...
+        </p>
+        <button onclick="nextStage(2)">Start 💖</button>
+    </div>
+
+    <!-- Stage 2 -->
+    <div id="stage2" class="hidden">
+        <h2>Little Love Question 💌</h2>
+        <p>Who makes my world brighter every single day?</p>
+        <button onclick="nextStage(3)">You ❤️</button>
+        <button onclick="nextStage(3)">Still You 💕</button>
+        <button onclick="nextStage(3)">Always You 💘</button>
+    </div>
+
+    <!-- Stage 3 -->
+    <div id="stage3" class="hidden">
+        <h2>Our Memory Box 📦</h2>
+        <div class="memory-box">
+            <p>✨ Every day with you feels special.</p>
+            <p>✨ Every laugh, every message, every moment matters.</p>
+            <p>✨ You are my peace, my happiness, and my favorite person.</p>
+            <p>✨ 81 months and my heart still chooses you every single day.</p>
+        </div>
+        <button onclick="nextStage(4)">Continue 💗</button>
+    </div>
+
+    <!-- Stage 4 -->
+    <div id="stage4" class="hidden">
+        <h2>One Last Step ❤️</h2>
+        <p>Click the heart to unlock my final message for you...</p>
+        <button class="heart-btn" onclick="nextStage(5)">❤️</button>
+    </div>
+
+    <!-- Final Stage -->
+    <div id="stage5" class="hidden">
+        <h2>My Final Message For You 💌</h2>
+        <p>
+            Happy 81st Monthsary, my love.
+        </p>
+        <p>
+            Thank you for staying with me through every season of life—
+            through the happy days, the hard days, the quiet moments,
+            and even the times when things felt difficult.
+        </p>
+        <p>
+            Thank you for your patience, your love, your understanding,
+            and for choosing me again and again.
+            You make my life brighter, softer, and more meaningful.
+        </p>
+        <p>
+            These 81 months are not just numbers to me—they are memories,
+            lessons, laughter, tears, growth, and countless moments of love.
+            Every single one of them became beautiful because they were with you.
+        </p>
+        <p>
+            I’m grateful for your presence in my life.
+            I’m grateful for your heart.
+            I’m grateful for us.
+        </p>
+        <p>
+            No relationship is perfect, but I love how we continue choosing
+            each other despite challenges. That means everything to me.
+        </p>
+        <p>
+            I hope we continue making more memories,
+            celebrating more monthsaries,
+            and building a future filled with love, trust, peace, and happiness.
+        </p>
+        <p>
+            Thank you for being my person,
+            my comfort,
+            my best blessing,
+            and the love I never want to lose.
+        </p>
+        <p>
+            Here’s to many more months and many more years together.
+        </p>
+
+        <div class="final-love">
+            I Love You Forever ❤️
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function nextStage(stageNumber) {
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById("stage" + i).classList.add("hidden");
+        }
+        document.getElementById("stage" + stageNumber).classList.remove("hidden");
+    }
+
+    function toggleMusic() {
+        const music = document.getElementById("bgMusic");
+        if (music.paused) {
+            music.play();
+        } else {
+            music.pause();
+        }
+    }
+
+    function createHearts() {
+        const heartsContainer = document.getElementById("hearts");
+
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }, 400);
+    }
+
+    createHearts();
+</script>
+
+</body>
+</html>
